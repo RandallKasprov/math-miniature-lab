@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>将军饮马 · 为什么这样走最短？｜AI数学实验室</title><link rel="stylesheet" href="geometry-fonts.css"><style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*{box-sizing:border-box}
+:root{--ink:#143e34;--chalk:#fff7db;--gold:#ffe09a;--blue:#b1f5dc;--hand:Kai,"Kaiti SC",STKaiti,serif;--song:"Noto Serif CJK SC","Songti SC",serif;--red:#913b1d}
+body{margin:0;background:radial-gradient(ellipse at 38% 25%,#ffa74611,transparent 44%,#1b0d089a),var(--wood) center/cover fixed;background-color:#4d2213;font:clamp(14px,1.13vw,17px)/1.58 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#28372a}
+button,input,summary{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:none;padding:0;background:none;transition:transform .15s,filter .15s}
+button:hover:not(:disabled){filter:brightness(1.13);transform:translateY(-1px)}
+button:disabled{opacity:.36;cursor:default}
+:focus-visible{outline:3px solid #df8c33;outline-offset:3px}
+main{width:min(96%,1460px);margin:auto;padding-bottom:20px}
+header{display:flex;align-items:center;justify-content:space-between;color:#ffeac9;min-height:clamp(58px,8svh,90px);padding:0 .22em}
+.brand{display:flex;align-items:center;font:700 1.08em var(--song);letter-spacing:.06em;gap:.75em}
+.brand i{background:#913d23;font:21px var(--hand);display:inline-grid;place-items:center;transform:rotate(-5deg);width:33px;height:33px;border:3px double #ffdc9d;color:#ffecbe;border-radius:6px}
+.brand small{font:500 .78em sans-serif;letter-spacing:.15em;border-left:1px solid #ffeeaa75;padding-left:1.3em;opacity:.85}
+header button{font-size:.87em;border-radius:99px;border:1px solid #ffdea35e;padding:.43em .91em;background:#30170a88;margin-left:.65em;gap:.4em}
+.grid{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(384px,1fr);gap:clamp(15px,1.7vw,30px);min-height:clamp(657px,87svh,980px)}
+#sheet{position:relative;display:flex;flex-direction:column;padding:1.75em 2em 1.2em;background:#f3e7c7;isolation:isolate;box-shadow:0 8px 7px #17080066,6px 13px 26px #20090099}
+#sheet:before,#sheet:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:3px}
+#sheet:before{z-index:-2;transform:rotate(-.68deg) translate(3px,4px);box-shadow:0 3px 6px #16040255;background:#ebd2a6;border:1px solid #f9ecd7}
+#sheet:after,dialog{background:radial-gradient(ellipse at 30% 23%,#ffffff17,transparent 50%,#a3650d12),var(--page) center/cover}
+.meta{display:flex;align-items:center;gap:1em;font:600 .83em var(--song);letter-spacing:.13em;color:#716242}
+.meta:after{content:"";height:1px;background:#96693b66;order:1;flex:1}.meta span{order:2;color:#915233}
+.heading{display:flex;gap:1.1em;align-items:baseline;margin:.71em 0 .43em}
+h1{font:clamp(39px,4vw,65px)/1.08 var(--hand);margin:0;color:var(--ink)}
+.heading b{font:700 clamp(16px,1.63vw,24px) var(--song);color:#823617}
+#task{margin:0;color:#403d30;font-size:.98em}
+#scene{position:relative;margin:.62em -1em .2em;flex:1;min-height:clamp(320px,43svh,648px);background-image:linear-gradient(#2547320b 1px,transparent 1px),linear-gradient(90deg,#2547320b 1px,transparent 1px);background-size:24px 24px}
+#lab{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none}
+#lab:active{cursor:grabbing}
+.row,.views,.buttons,.status,label,nav,.action,summary{display:flex;justify-content:space-between;align-items:center;gap:.5em}
+.views{color:#635945;font-size:.84em;padding:.33em 0 .81em}
+.switch{display:flex;align-items:stretch;background:#fffbef8c;border-radius:7px;box-shadow:0 0 0 1px #76634042;overflow:hidden}
+.switch button{padding:.3em .83em}.switch [aria-pressed=true]{background:var(--ink);color:#fff5d6}
+#guide{border-left:1px solid #88683852}#guide[aria-pressed=true]{background:#ebddba;color:#783517}
+.row{gap:1.4em;border-top:3px double #98754470;padding-top:.75em}
+.slider{flex:1}label{font-size:.91em;line-height:1.5}
+output{font-weight:600;font-variant-numeric:tabular-nums}
+#ox{color:var(--red)}
+input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;height:22px;margin:4px 0 0;background:transparent;--fg:#245b4d;--bg:#74471b41;--pct:0%;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{border-radius:9px;height:5px;background:linear-gradient(to right,var(--fg) var(--pct),var(--bg) var(--pct))}
+input[type=range]::-webkit-slider-thumb{appearance:none;height:18px;width:18px;border-radius:50%;background:var(--fg);border:3px solid #fff4df;box-shadow:0 0 0 1px #82442055,0 2px 4px #27130655;margin-top:-6.5px}
+input[type=range]::-moz-range-track{height:5px;border-radius:9px;background:linear-gradient(to right,var(--fg) var(--pct),var(--bg) var(--pct))}
+input[type=range]::-moz-range-thumb{border:2px solid white;border-radius:50%;background:var(--fg)}
+#x{--fg:#af3c1c}.measure{min-width:8.2em;text-align:right;border-left:1px solid #7b633d5b;padding-left:1em}
+.measure small{display:block;font-size:.78em;color:#675637}
+.measure b{color:#963312;font:700 1.9em/1.1 Georgia,serif}
+.measure i{font:13px sans-serif;margin-left:.3em;color:#943b17}
+details{margin-top:.73em;border-top:1px dashed #8f67406b;padding-top:.64em}summary{font-weight:600;font-size:.86em}
+summary::-webkit-details-marker{display:none}summary small{margin-left:auto;font-size:.93em;font-weight:400;color:#786347}
+summary:after{content:"＋"}details[open] summary:after{content:"－"}
+#params{display:grid;grid-template-columns:repeat(3,1fr);gap:1.35em;margin-top:.75em;font-size:.9em}
+aside{display:flex;flex-direction:column;gap:1em;min-width:0}
+.rim{display:flex;flex:1;padding:9px;background:var(--wood) center/cover;box-shadow:0 7px 5px #230a0499,3px 14px 30px #0c020446,inset 0 0 0 2px #64290e;border:2px ridge #cf9961;border-radius:9px}
+#board{position:relative;background:radial-gradient(ellipse at center,#21504029,transparent 58%,#00171655),var(--green) center/cover;width:100%;color:var(--chalk);box-shadow:inset 4px 5px 14px #020e09aa,0 1px 0 #d5a767;display:flex;flex-direction:column;gap:.7em;justify-content:space-between;padding:1.36em 1.5em}
+#board:after,#board:before{content:"";position:absolute;bottom:0;right:7%;height:7px;width:10%;border-radius:2px;background:linear-gradient(#ffdb92,#eaaa5b);box-shadow:1px 1px 3px #0008}
+#board:before{width:15%;right:19%;background:linear-gradient(#fffcef,#b9bfb2)}
+nav{border-bottom:1px solid #ecefc54c}nav button{padding:.15em .1em .8em;opacity:.68;font-size:.93em;border-bottom:2px solid transparent}
+nav i{font:italic 1em Georgia,serif;margin-right:.4em}
+nav .on{opacity:1;color:var(--gold);border-bottom-color:var(--gold);font-weight:650}
+#title{font:clamp(28px,2.52vw,40px)/1.15 var(--hand);color:var(--gold);transform:rotate(-.75deg);margin:.12em 0 0}
+#explain{margin:.5em 0 0;line-height:1.75;font-size:.96em;color:#fffce9}
+#sketch{display:block;width:100%;object-fit:contain;height:clamp(119px,18svh,212px);flex:1 1 120px;min-height:110px;max-height:240px}
+#eq{font:clamp(21px,1.96vw,30px)/1.5 var(--hand);min-height:3.1em;text-align:center}#eq div+div{color:#ffdd92}
+.action{border-top:1px dashed #bacdc84c;padding:.91em 0 .16em}
+#note{color:#e1eee7;font-size:.9em;line-height:1.66}
+#test{background:#ffdf9d;color:#412d13;border-radius:8px;padding:.62em .9em;font-size:.88em;font-weight:650}
+#control{background:linear-gradient(150deg,#362416ef,#21130eef);border-radius:12px;border:1px solid #e2ac6470;padding:.99em 1.28em;box-shadow:0 6px 12px #24100890;color:#ffefcf}
+.status{font-size:.85em;letter-spacing:.04em}#time{font:1em Georgia}
+#seek{--fg:#efc580;--bg:#eedcbd50;margin:.26em 0 .53em}
+.buttons button{padding:.61em .21em;min-height:40px;font-weight:600;font-size:.93em}
+#play{border-radius:44px;min-width:39%;background:#f8d599;color:#332213}
+#toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;z-index:8;font-size:14px;background:#193d34f5;padding:.74em 1.1em;color:#ffecd1;box-shadow:0 3px 8px #1d0f0654;border-radius:9px}
+dialog{border:1px solid #b8a076;color:#213a30;width:min(620px,93vw);max-height:89svh;padding:0 min(34px,5vw) 24px;box-shadow:2px 10px 70px #0d0902a8;border-radius:6px;font-size:clamp(14px,1.13vw,16px);line-height:1.75}
+dialog::backdrop{background:#0e1a11c7;backdrop-filter:blur(4px)}
+dialog h2{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;font:clamp(24px,4.4vw,35px) var(--hand);margin:0;padding:19px 0 13px;background:var(--page) center/cover;border-bottom:3px double #92653780}
+#close{font:27px Georgia;width:32px;height:32px;border:1px solid #8b683a75;border-radius:50%}
+#proof p{margin:.6em 0}#proof h3{color:#8e3917;font:700 1.1em var(--song);margin:1em 0 .3em}
+#proof div{background:#153e300d;border-left:3px solid #477b63;padding:.22em .52em;margin:.42em 0;font:clamp(20px,4vw,26px)/1.5 var(--hand)}
+#see{display:flex;margin:1em auto 0;padding:.63em 1.75em;background:var(--ink);border-radius:44px;color:#fff3d5}
+@media(min-width:901px) and (max-height:820px){#board{padding:1em 1.26em 1.2em}#sheet{padding-top:1.15em;padding-bottom:1.05em}.heading{margin:.36em 0}#scene{min-height:320px}#sketch{max-height:154px}#control{padding:.77em 1.15em}aside{gap:.78em}.grid{min-height:640px}}
+@media(min-width:901px) and (max-width:1110px){#board{padding:1.04em}.grid{grid-template-columns:1.4fr minmax(358px,1fr)}#params{gap:.65em}#params label{display:block}#params output{display:block}.switch button{padding:.39em .62em}.views{font-size:.77em}}
+@media(max-width:900px){
+main{width:min(96%,710px);padding-bottom:calc(125px + env(safe-area-inset-bottom))}.grid{display:flex;flex-direction:column;gap:16px;min-height:0}#sheet{padding:18px 22px}#scene{height:clamp(275px,70vw,489px);min-height:0;flex:none;margin:.39em -1.1em .2em}
+aside{display:block}.brand small{display:none}.brand{font-size:15px}.brand i{font-size:19px;width:29px;height:29px}
+header{min-height:56px}header button{font-size:12px;margin-left:.39em}.heading{gap:.64em}.meta{font-size:11px}
+#board{padding:1.1em 1.3em 1.5em;gap:.8em}#sketch{flex:none;height:148px}#eq{font-size:24px}
+#control{position:fixed;z-index:6;bottom:0;left:0;right:0;background:#2f2018fa;border-radius:12px 12px 0 0;box-shadow:0 -3px 19px #160a0559;padding:.67em max(19px,calc(50% - 310px)) calc(.6em + env(safe-area-inset-bottom))}
+.buttons button{padding:.43em .3em;min-height:36px}#seek{height:18px;margin:0 0 .39em}
+.cinema .meta,.cinema #more,.cinema #task,.cinema #sketch,.cinema #explain,.cinema .action{display:none}
+.cinema #scene{height:clamp(195px,min(69vw,calc(100svh - 496px)),465px)}
+.cinema .heading{margin:0 0 .29em}.cinema #board{gap:.59em;text-align:center}.cinema #title{font-size:24px}.cinema #eq{font-size:21px;line-height:1.32;min-height:2.68em}
+.cinema .views{padding-bottom:.34em}.cinema .row{padding-top:.42em}.cinema #sheet{padding-bottom:.62em}.cinema .grid{gap:12px}}
+@media(max-width:540px){
+#sheet{padding:15px 15px 14px}.meta{font-size:10.5px}.heading{margin:.57em 0 .39em}h1{font-size:clamp(31px,9.3vw,44px)}.heading b{font-size:clamp(14px,4.12vw,18px)}#task{font-size:13px;line-height:1.56}
+#scene{margin:.3em -.89em .16em}.views{font-size:11.4px}.switch button{padding:.43em .65em}
+.measure{min-width:7.2em;padding-left:.68em}.measure b{font-size:1.64em}.row{gap:.68em}
+#params{gap:.8em;font-size:13px}#params label,#params output{display:block}.rim{padding:6px}#board{padding:1em 1em 1.4em}#note{font-size:13px}#eq{font-size:23px}nav button{font-size:13px}header button{padding:.48em .75em}}
+@media(max-width:365px){.brand{gap:.45em;font-size:13px}.heading{gap:.3em}.switch button{padding:.52em}.views{font-size:10.5px}#eq{font-size:21px}.heading b{font-size:13px}nav button{font-size:12px}summary small{display:none}}
+@media(max-width:900px) and (max-height:740px){.cinema .row,.cinema header{display:none}.cinema main{padding-top:8px}.cinema #scene{height:min(70vw,calc(100svh - 390px));min-height:190px}}
+</style></head><body>
+<main>
+<header><div class="brand"><i>几</i>AI数学实验室<small>初中数学　/　几何探究 01</small></div><div><button id="read">看推导</button><button id="reset">↻ 重置</button></div></header>
+<div class="grid">
+<section id="sheet"><div class="meta">初中数学　·　轴对称<span>最短路径问题　01</span></div>
+<div class="heading"><h1>将军饮马</h1><b>为什么这样走最短？</b></div>
+<p id="task">将军从甲地 A 出发，在笔直的河岸上选一点 P 饮马，再前往同侧的乙地 B。P 选在哪里，路程最短？</p>
+<div id="scene"><canvas id="lab" aria-label="将军饮马立体沙盘。拖动红点 P 或调整饮马点滑块。"></canvas></div>
+<div class="views"><span id="hint">拖动 P 选点 · 拖空白旋转</span><div class="switch"><button id="space" aria-pressed="true">立体</button><button id="top" aria-pressed="false">俯视</button><button id="guide" aria-pressed="true">辅助线</button></div></div>
+<div class="row"><div class="slider"><label for="x">饮马点 P <output id="ox"></output></label><input type="range" id="x" min="0" max="8" value="4" step=".01" aria-label="饮马点到甲地垂足的距离，单位千米"></div><div class="measure"><small>当前总路程</small><b id="total">10.13</b><i>km</i></div></div>
+<details id="more" open><summary>调整题目 <small>单位为千米 · 沿岸距离指两垂足间距</small></summary>
+<div id="params"><div><label for="a">甲地距岸 <output id="oa"></output></label><input id="a" type="range" min="1" max="4" step=".5" value="2"></div>
+<div><label for="b">乙地距岸 <output id="ob"></output></label><input id="b" type="range" min="1" max="4.5" step=".5" value="4"></div>
+<div><label for="d">沿岸距离 <output id="od"></output></label><input id="d" type="range" min="4" max="8.5" step=".5" value="8"></div></div></details>
+</section>
+<aside><div class="rim"><section id="board">
+<nav aria-label="推导步骤"><button class="on"><i>01</i>选点</button><button><i>02</i>翻折</button><button><i>03</i>连线</button><button><i>04</i>验证</button></nav>
+<div><h2 id="title">中点一定最近吗？</h2><p id="explain"></p></div>
+<canvas id="sketch" width="900" height="370" aria-label="同步平面示意图"></canvas>
+<div id="eq"></div><div class="action"><span id="note" role="status"></span><button id="test">换个点试试</button></div>
+</section></div>
+<section id="control"><div class="status"><button id="mute" aria-pressed="true" disabled title="免费交流版：保留自动动画，不含原配音">静音自动演示</button><span id="time">0:00 ／ 0:58</span></div>
+<input type="range" id="seek" min="0" max="58" step=".01" value="0" aria-label="原题自动演示进度">
+<div class="buttons"><button id="prev">‹　上一步</button><button id="play">▶　自动演示</button><button id="next">下一步　›</button></div></section></aside></div></main>
+<dialog id="modal"><h2>为什么这样走最短？<button id="close" aria-label="关闭">×</button></h2><div id="proof"></div><button id="see">在沙盘上看交点</button></dialog>
+<div id="toast" role="status" hidden></div><audio id="voice" src="silent-clock-58s.mp3" preload="auto"></audio>
+<script src="general-drinks-horse.js"></script></body></html>
+
+<!--
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
